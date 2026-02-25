@@ -146,6 +146,17 @@ class FaceIdentifier {
           noseBase == null) {
         wellPositioned = false;
       }
+      if (face.headEulerAngleX != null) {
+        if (face.headEulerAngleX.abs() > 5) {
+          wellPositioned = false;
+        }
+      }
+
+      if (face.headEulerAngleY != null) {
+        if (face.headEulerAngleY.abs() > 5) {
+          wellPositioned = false;
+        }
+      }
 
       if (face.leftEyeOpenProbability != null) {
         if (face.leftEyeOpenProbability! < 0.5) {
