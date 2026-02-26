@@ -117,6 +117,11 @@ class FaceIdentifier {
       // rect.add(face.boundingBox);
       detectedFace = face;
 
+      // Head is rotated to the right rotX degrees
+      if (face.headEulerAngleX! > 5 || face.headEulerAngleX! < -5) {
+        wellPositioned = false;
+      }
+
       // Head is rotated to the right rotY degrees
       if (face.headEulerAngleY! > 5 || face.headEulerAngleY! < -5) {
         wellPositioned = false;
@@ -125,6 +130,18 @@ class FaceIdentifier {
       // Head is tilted sideways rotZ degrees
       if (face.headEulerAngleZ! > 5 || face.headEulerAngleZ! < -5) {
         wellPositioned = false;
+      }
+
+      if (face.leftEyeOpenProbability != null) {
+        if (face.leftEyeOpenProbability! < 0.5) {
+          wellPositioned = false;
+        }
+      }
+
+      if (face.rightEyeOpenProbability != null) {
+        if (face.rightEyeOpenProbability! < 0.5) {
+          wellPositioned = false;
+        }
       }
 
       // If landmark detection was enabled with FaceDetectorOptions (mouth, ears,
@@ -145,29 +162,6 @@ class FaceIdentifier {
           leftMouth == null ||
           noseBase == null) {
         wellPositioned = false;
-      }
-      if (face.headEulerAngleX != null) {
-        if (face.headEulerAngleX.abs() > 5) {
-          wellPositioned = false;
-        }
-      }
-
-      if (face.headEulerAngleY != null) {
-        if (face.headEulerAngleY.abs() > 5) {
-          wellPositioned = false;
-        }
-      }
-
-      if (face.leftEyeOpenProbability != null) {
-        if (face.leftEyeOpenProbability! < 0.5) {
-          wellPositioned = false;
-        }
-      }
-
-      if (face.rightEyeOpenProbability != null) {
-        if (face.rightEyeOpenProbability! < 0.5) {
-          wellPositioned = false;
-        }
       }
 
       if (wellPositioned) {
